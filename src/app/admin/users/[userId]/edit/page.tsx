@@ -1,21 +1,19 @@
-import { getUser, getUsers } from "@/app/server/db/users";
+import { getUser } from "@/app/server/db/users";
 import EditUserForm from "@/components/edit-user-form";
 import { Pages, Routes } from "@/constants/enums";
 import { redirect } from "next/navigation";
 
-// Generate static parameters for paths
-export async function generateStaticParams() {
-  const users = await getUsers();
-  return users.map((user) => ({ userId: user.id }));
-}
+// Force dynamic rendering to avoid build-time DB access
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 // Edit user page
 async function EditUserPage({
   params,
 }: {
-  params: Promise<{ userId: string }>;
+  params: { userId: string };
 }) {
-  const { userId } = await params;
+  const { userId } = params;
 
   // Fetch user data based on userId
   const user = await getUser(userId);
