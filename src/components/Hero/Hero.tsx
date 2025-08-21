@@ -124,11 +124,11 @@ const Hero = () => {
           transition={{ delay: 0.4 }}
         >
           <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
-            Full-Stack Web Developer
+             Accurate & Fast Data Entry
           </div>
-          <div className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-            Crafting beautiful & blazing-fast websites.
-          </div>
+          {/* <div className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+            
+          </div> */}
         </motion.div>
 
         {/* Right */}
@@ -139,12 +139,11 @@ const Hero = () => {
           transition={{ delay: 0.4 }}
         >
           <div className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
-            I turn code into beautiful, lightning-fast experiences
-          </div>
-          <div className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-            that deliver real value and lasting impressions.
+ Excel | Google Sheets | Web Research          </div>
+          {/* <div className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+             ?????????????????????????????????????????????????
 
-          </div>
+          </div> */}
    
         </motion.div>
       </div>

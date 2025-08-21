@@ -66,8 +66,8 @@ const Header: React.FC = React.memo(() => {
       { name: "Home", href: "/" },
       { name: "Expertise", href: "/#Expertise" },
       { name: "Skills", href: "/#skills" },
-      { name: "Code", href: "/#Code" },
-      { name: "Projects", href: "/projects" },
+      { name: "services", href: "/#services" },
+      // { name: "Projects", href: "/projects" },
       { name: "Contact", href: "/#contact" },
     ];
 

@@ -1,45 +1,54 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import Skill from "./Skill";
 
 const Skills = () => {
   const skillCategories = [
     {
-      title: "Frontend Development",
+      title: "Data Entry Skills",
       skills: [
-        "React.js", "Next.js", "TypeScript", "JavaScript", 
-        "Tailwind CSS", "Framer Motion", "Redux Toolkit", 
-        "Zustand", "HTML5", "CSS3", "Bootstrap", "Angular"
+        "Fast & Accurate Typing",
+        "Data Entry in Excel & Google Sheets",
+        "Data Formatting & Cleaning",
+        "Database Updating",
+        "Document Re-typing",
+        "Copy/Paste Tasks"
       ]
     },
     {
-      title: "Backend & Databases",
+      title: "File Conversion",
       skills: [
-        "Node.js", "Express.js", "Prisma", 
-        "PostgreSQL", "MySQL", "MongoDB", "Supabase",
-        "RESTful APIs", "NextAuth.js", "Stripe", "PayPal"
+        "PDF to Excel / Word",
+        "Images to Editable Text",
+        "Handwritten Notes Typing",
+        "Scanned Files to Word/Excel",
+        "PowerPoint Formatting",
+        "File Reorganization"
       ]
     },
     {
-      title: "Dev Tools & Deployment",
+      title: "Web Research & Collection",
       skills: [
-        "Git", "GitHub", "Vercel", "Netlify", 
-        "Docker", "VS Code", "Cursor"
+        "Web Research",
+        "Market Research",
+        "Contact Information Collection",
+        "Data Mining",
+        "Manual Data Scraping",
+        "Product Listing"
       ]
     },
     {
-      title: "Design & Optimization",
+      title: "Virtual Assistance & Support",
       skills: [
-        "Figma", "Responsive Design", "UI/UX", 
-        "Accessibility", "SEO", "Performance Optimization"
+        "Email Management",
+        "Calendar Management",
+        "Online Form Filling",
+        "CRM Data Entry",
+        "Social Media Data Entry",
+        "Basic Admin Support"
       ]
     }
   ];
-
-
-
-
 
   // Animation Variants
   const containerVariants = {
@@ -60,7 +69,10 @@ const Skills = () => {
   };
 
   return (
-    <section id="skills" className="py-24 bg-black text-white relative overflow-hidden">
+    <section
+      id="skills"
+      className="py-24 bg-black text-white relative overflow-hidden"
+    >
       <div className="container mx-auto px-4">
         <motion.div
           initial="hidden"
@@ -68,16 +80,19 @@ const Skills = () => {
           viewport={{ once: true, amount: 0.1 }}
           variants={containerVariants}
         >
+          {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-20">
             <h2 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-indigo-400 via-pink-500 to-red-500 text-transparent bg-clip-text">
-              Skills & Tools
+              My Skills & Expertise
             </h2>
             <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              A comprehensive toolkit of modern technologies to build exceptional web experiences.
+              Delivering high-quality Data Entry, File Conversion, Web Research,
+              and Virtual Assistance services with accuracy and efficiency.
             </p>
             <div className="h-1 w-24 bg-gradient-to-r from-indigo-500 to-pink-500 mx-auto mt-6 rounded-full" />
           </motion.div>
 
+          {/* Skills Grid */}
           <motion.div
             variants={containerVariants}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
@@ -95,10 +110,15 @@ const Skills = () => {
                 <Card className="glass-card backdrop-blur-md border border-white/10 bg-white/5 shadow-xl transition-all h-full">
                   <div className="p-0.5 bg-gradient-to-r from-indigo-500 to-pink-500 rounded-t-xl" />
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold mb-4 text-white">{category.title}</h3>
+                    <h3 className="text-xl font-semibold mb-4 text-white">
+                      {category.title}
+                    </h3>
                     <ul className="space-y-3">
                       {category.skills.map((skill, idx) => (
-                        <li key={idx} className="flex items-center text-gray-300 hover:text-white transition">
+                        <li
+                          key={idx}
+                          className="flex items-center text-gray-300 hover:text-white transition"
+                        >
                           <span className="w-2 h-2 rounded-full bg-pink-400 mr-3" />
                           <span className="text-sm">{skill}</span>
                         </li>
@@ -110,10 +130,6 @@ const Skills = () => {
             ))}
           </motion.div>
         </motion.div>
-
-        <div className="mt-28">
-          {/* <Skill /> */}
-        </div>
       </div>
     </section>
   );

@@ -1,17 +1,18 @@
-'use client';
+"use client";
 
 import React, { useState, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
+import { FileText, Search, Type, ClipboardList } from "lucide-react";
 import CurvedLoop from "./CurvedLoop";
 import ScrollStack from "./ScrollStack";
-  import type { Variants } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 const ParticleBackground = () => {
   const COLORS = ["#5D5FEF", "#EFA6BE", "#F96A6A"];
 
   const particles = useMemo(
     () =>
-      Array.from({ length: 30 }).map((_, i) => ({
+      Array.from({ length: 20 }).map((_, i) => ({
         id: i,
         x: Math.random() * 100,
         y: Math.random() * 100,
@@ -23,18 +24,6 @@ const ParticleBackground = () => {
       })),
     []
   );
-
-  interface Particle {
-    id: number;
-    x: number;
-    y: number;
-    size: number;
-    duration: number;
-    delay: number;
-    opacity: number;
-    color: string;
-  }
-
 
   const particleVariants: Variants & { [key: string]: any } = {
     animate: (i: number) => ({
@@ -49,7 +38,7 @@ const ParticleBackground = () => {
         particles[i].y,
       ],
       opacity: [0, particles[i].opacity, 0],
-      scale: [0, 1.5, 0],
+      scale: [0, 1.4, 0],
       rotate: [0, 360, 720],
       transition: {
         duration: particles[i].duration,
@@ -59,15 +48,6 @@ const ParticleBackground = () => {
         times: [0, 0.5, 1],
       },
     }),
-    pulse: {
-      scale: [1, 1.4, 1],
-      opacity: [0.4, 0.7, 0.4],
-      transition: {
-        duration: 5,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
-    },
   };
 
   return (
@@ -84,7 +64,7 @@ const ParticleBackground = () => {
             background: p.color,
           }}
           variants={particleVariants}
-          animate={["animate", "pulse"]}
+          animate="animate"
           custom={p.id}
         />
       ))}
@@ -92,7 +72,14 @@ const ParticleBackground = () => {
   );
 };
 
-const Card = ({ title, description, index }) => {
+interface CardProps {
+  title: string;
+  description: string;
+  index: number;
+  icon: React.ReactNode;
+}
+
+const Card = ({ title, description, index, icon }: CardProps) => {
   const cardVariants = {
     hidden: { opacity: 0, y: 50, scale: 0.95 },
     visible: {
@@ -104,7 +91,7 @@ const Card = ({ title, description, index }) => {
         delay: index * 0.2,
         ease: "easeOut",
         type: "spring",
-        stiffness: 80,
+        stiffness: 100,
       },
     },
   };
@@ -115,11 +102,17 @@ const Card = ({ title, description, index }) => {
       initial="hidden"
       animate="visible"
       whileHover={{ scale: 1.05 }}
+      className="p-6 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-lg"
     >
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-[#5D5FEF] to-[#EFA6BE] mb-2">
-        {title}
-      </h2>
-      <p className="text-gray-300 text-base sm:text-lg leading-relaxed pl-10">
+      <div className="flex items-center gap-3 mb-3">
+        <div className="p-3 rounded-full bg-gradient-to-r from-indigo-500 to-pink-400">
+          {icon}
+        </div>
+        <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-[#5D5FEF] to-[#EFA6BE]">
+          {title}
+        </h2>
+      </div>
+      <p className="text-gray-300 text-base sm:text-lg leading-relaxed pl-1">
         {description}
       </p>
     </motion.div>
@@ -127,41 +120,40 @@ const Card = ({ title, description, index }) => {
 };
 
 const About = () => {
-  const [sparkles, setSparkles] = useState<Sparkle[]>([]);
   const scrollStackRef = useRef(null);
 
   const cards = [
     {
-      title: "Stunning UI That Speaks Design",
+      title: "Data Entry",
       description:
-        "I design clean, modern, and mobile-friendly interfaces using Tailwind CSS. With smooth animations from Framer Motion, every interaction feels fast, natural, and professional.",
+        "Fast and accurate data input into Excel, Google Sheets, or company databases.",
+      icon: <Type className="w-6 h-6 text-white" />,
     },
     {
-      title: "Fast, Clean & Scalable Code",
+      title: "PDF / Image to Excel or Word",
       description:
-        "I build high-performance websites using React, Next.js, and TypeScript —with clean code that’s made to scale and last.",
+        "Convert PDF, scanned files, or images into editable and well-formatted documents.",
+      icon: <FileText className="w-6 h-6 text-white" />,
     },
     {
-      title: "Full-Stack Power You Can Trust",
+      title: "Web Research",
       description:
-        "I build complete web apps with secure backends, fast APIs, and seamless payment & auth integrations — using Prisma, PostgreSQL, Stripe, and NextAuth.",
+        "Collect and organize information from the web with accuracy and reliability.",
+      icon: <Search className="w-6 h-6 text-white" />,
+    },
+    {
+      title: "Copy Paste & Typing Jobs",
+      description:
+        "Manual copy-paste tasks, typing handwritten notes, and formatting documents.",
+      icon: <ClipboardList className="w-6 h-6 text-white" />,
     },
   ];
 
-  interface Sparkle {
-    id: number;
-    x: number;
-    y: number;
-  }
-
-  const createSparkle = (x: number, y: number): void => {
-    const id = Date.now();
-    setSparkles((prev: Sparkle[]) => [...prev, { id, x, y }]);
-    setTimeout(() => setSparkles((prev: Sparkle[]) => prev.filter((s) => s.id !== id)), 600);
-  };
-
   return (
-    <section className="relative bg-black min-h-screen text-white overflow-hidden px-4 sm:px-6 lg:px-12 xl:px-24 py-16" id="Expertise">
+    <section
+      className="relative bg-black min-h-screen text-white overflow-hidden px-4 sm:px-6 lg:px-12 xl:px-24 py-16"
+      id="Expertise"
+    >
       <ParticleBackground />
 
       <motion.div
@@ -170,8 +162,9 @@ const About = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
+        {/* الشريط المتحرك */}
         <CurvedLoop
-          marqueeText="Clean Code ✦ Fast Delivery ✦ Modern UI ✦ Scalable Apps ✦ High Performance ✦ Real Results"
+          marqueeText="Fast Typing ✦ Accurate Data Entry ✦ File Conversion ✦ Web Research ✦ Excel Management ✦ Reliable Support"
           speed={1.8}
           curveAmount={300}
           direction="left"
@@ -179,32 +172,22 @@ const About = () => {
           className="py-16"
         />
 
+        {/* الكروت */}
         <ScrollStack
           ref={scrollStackRef}
           className="custom-scrollbar max-h-[600px] w-full overflow-y-auto"
         >
           {cards.map((card, index) => (
-            <Card key={card.title} title={card.title} description={card.description} index={index} />
+            <Card
+              key={card.title}
+              title={card.title}
+              description={card.description}
+              icon={card.icon}
+              index={index}
+            />
           ))}
         </ScrollStack>
       </motion.div>
-
-      {sparkles.map((sparkle) => (
-        <motion.div
-          key={sparkle.id}
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            left: sparkle.x,
-            top: sparkle.y,
-            width: 10,
-            height: 10,
-            background: "linear-gradient(135deg, #5D5FEF, #EFA6BE)",
-          }}
-          initial={{ scale: 0, opacity: 1, rotate: 0 }}
-          animate={{ scale: 2, opacity: 0, rotate: 270 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-        />
-      ))}
     </section>
   );
 };

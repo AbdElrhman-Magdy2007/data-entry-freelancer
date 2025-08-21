@@ -132,146 +132,146 @@ const Projects: React.FC = () => {
   };
 
   return (
-    <section
-      id="projects"
-      ref={sectionRef}
-      className="relative overflow-hidden py-24  text-white"
-    >
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-        >
-          <motion.div variants={itemVariants} className="text-center mb-20">
-            <h2 className="text-4xl font-extrabold bg-gradient-to-r from-[#7B61FF] via-[#FF6AC2] to-[#38BDF8] bg-clip-text text-transparent mb-6 tracking-tight">
-              {"Featured Projects".split("").map((char, i) => (
-                <motion.span
-                  key={i}
-                  custom={i}
-                  variants={letterVariants}
-                  initial="hidden"
-                  animate={isInView ? "visible" : "hidden"}
-                >
-                  {char}
-                </motion.span>
-              ))}
-            </h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Explore a curated selection of modern web apps showcasing
-              performance, design & interactivity.
-            </p>
-            <div className="h-1 w-24 bg-gradient-to-r from-[#7B61FF] to-[#FF6AC2] mx-auto mt-6 rounded-full" />
-          </motion.div>
+    <div></div>
+    // <section
+    //   id="projects"
+    //   ref={sectionRef}
+    //   className="relative overflow-hidden py-24  text-white"
+    // >
+    //   <div className="container mx-auto px-4">
+    //     <motion.div
+    //       initial="hidden"
+    //       whileInView="visible"
+    //       viewport={{ once: true, amount: 0.2 }}
+    //       variants={containerVariants}
+    //     >
+    //       <motion.div variants={itemVariants} className="text-center mb-20">
+    //         <h2 className="text-4xl font-extrabold bg-gradient-to-r from-[#7B61FF] via-[#FF6AC2] to-[#38BDF8] bg-clip-text text-transparent mb-6 tracking-tight">
+    //           {"??????????".split("").map((char, i) => (
+    //             <motion.span
+    //               key={i}
+    //               custom={i}
+    //               variants={letterVariants}
+    //               initial="hidden"
+    //               animate={isInView ? "visible" : "hidden"}
+    //             >
+    //               {char}
+    //             </motion.span>
+    //           ))}
+    //         </h2>
+    //         <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+    //           ???????????????????????????????????????????????????????????????????
+    //         </p>
+    //         <div className="h-1 w-24 bg-gradient-to-r from-[#7B61FF] to-[#FF6AC2] mx-auto mt-6 rounded-full" />
+    //       </motion.div>
 
-          <motion.div
-            variants={containerVariants}
-            className="grid gap-10 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-20"
-          >
-            {featuredProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                variants={cardVariants}
-                whileHover="hover"
-                className="group relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-500 shadow-lg hover:shadow-2xl"
-              >
-                <Card className="bg-transparent border-0 h-full flex flex-col">
-                  <div className="relative">
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={`Screenshot of ${project.title} project`}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    />
-                  </div>
+    //       <motion.div
+    //         variants={containerVariants}
+    //         className="grid gap-10 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-20"
+    //       >
+    //         {featuredProjects.map((project) => (
+    //           <motion.div
+    //             key={project.id}
+    //             variants={cardVariants}
+    //             whileHover="hover"
+    //             className="group relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-500 shadow-lg hover:shadow-2xl"
+    //           >
+    //             <Card className="bg-transparent border-0 h-full flex flex-col">
+    //               <div className="relative">
+    //                 <div className="aspect-[4/3] overflow-hidden">
+    //                   <img
+    //                     src={project.image}
+    //                     alt={`Screenshot of ${project.title} project`}
+    //                     loading="lazy"
+    //                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+    //                   />
+    //                 </div>
+    //                 <motion.div
+    //                   className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+    //                 />
+    //               </div>
 
-                  <CardContent className="flex flex-col p-6 flex-grow">
-                    <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-[#7B61FF] to-[#38BDF8] bg-clip-text text-transparent">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-300 text-sm mb-4 line-clamp-3 flex-grow">
-                      {project.description}
-                    </p>
+    //               <CardContent className="flex flex-col p-6 flex-grow">
+    //                 <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-[#7B61FF] to-[#38BDF8] bg-clip-text text-transparent">
+    //                   {project.title}
+    //                 </h3>
+    //                 <p className="text-gray-300 text-sm mb-4 line-clamp-3 flex-grow">
+    //                   {project.description}
+    //                 </p>
 
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag, i) => (
-                        <Badge
-                          key={i}
-                          variant="secondary"
-                          className="bg-gradient-to-r from-[#FF6AC2] to-[#7B61FF] text-white text-xs font-medium px-3 py-1 rounded-full backdrop-blur-md"
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
+    //                 <div className="flex flex-wrap gap-2 mb-4">
+    //                   {project.tags.map((tag, i) => (
+    //                     <Badge
+    //                       key={i}
+    //                       variant="secondary"
+    //                       className="bg-gradient-to-r from-[#FF6AC2] to-[#7B61FF] text-white text-xs font-medium px-3 py-1 rounded-full backdrop-blur-md"
+    //                     >
+    //                       {tag}
+    //                     </Badge>
+    //                   ))}
+    //                 </div>
 
-                    <div className="flex flex-col gap-3 mt-auto">
-                      {project.demoUrl && (
-                        <motion.a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          variants={buttonVariants}
-                          whileHover="hover"
-                          whileTap="tap"
-                          className="w-full min-w-[120px] flex items-center justify-center gap-2 px-6 py-2 text-base font-medium rounded-full bg-gradient-to-r from-[#7B61FF] to-[#38BDF8] text-white hover:brightness-110 shadow-md transition"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                          Demo
-                        </motion.a>
-                      )}
-                      {project.githubUrl && (
-                        <motion.a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          variants={buttonVariants}
-                          whileHover="hover"
-                          whileTap="tap"
-                          className="w-full min-w-[120px] flex items-center justify-center gap-2 px-6 py-2 text-base font-medium rounded-full bg-gradient-to-r from-[#FF6AC2] to-[#FF3B80] text-white hover:brightness-110 shadow-md transition"
-                        >
-                          <Github className="w-4 h-4" />
-                          GitHub
-                        </motion.a>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
+    //                 <div className="flex flex-col gap-3 mt-auto">
+    //                   {project.demoUrl && (
+    //                     <motion.a
+    //                       href={project.demoUrl}
+    //                       target="_blank"
+    //                       rel="noopener noreferrer"
+    //                       variants={buttonVariants}
+    //                       whileHover="hover"
+    //                       whileTap="tap"
+    //                       className="w-full min-w-[120px] flex items-center justify-center gap-2 px-6 py-2 text-base font-medium rounded-full bg-gradient-to-r from-[#7B61FF] to-[#38BDF8] text-white hover:brightness-110 shadow-md transition"
+    //                     >
+    //                       <ExternalLink className="w-4 h-4" />
+    //                       Demo
+    //                     </motion.a>
+    //                   )}
+    //                   {project.githubUrl && (
+    //                     <motion.a
+    //                       href={project.githubUrl}
+    //                       target="_blank"
+    //                       rel="noopener noreferrer"
+    //                       variants={buttonVariants}
+    //                       whileHover="hover"
+    //                       whileTap="tap"
+    //                       className="w-full min-w-[120px] flex items-center justify-center gap-2 px-6 py-2 text-base font-medium rounded-full bg-gradient-to-r from-[#FF6AC2] to-[#FF3B80] text-white hover:brightness-110 shadow-md transition"
+    //                     >
+    //                       <Github className="w-4 h-4" />
+    //                       GitHub
+    //                     </motion.a>
+    //                   )}
+    //                 </div>
+    //               </CardContent>
+    //             </Card>
+    //           </motion.div>
+    //         ))}
+    //       </motion.div>
 
-          <motion.div variants={itemVariants} className="text-center">
-            <div className="relative" ref={buttonRef} onMouseMove={handleMouseMove}>
-              {particles.map((particle) => (
-                <motion.div
-                  key={particle.id}
-                  className="absolute w-2 h-2 bg-[#7B61FF] rounded-full"
-                  style={{ left: particle.x, top: particle.y }}
-                  initial={{ opacity: 1, scale: 1 }}
-                  animate={{ opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.8 }}
-                />
-              ))}
-              <Link href="/projects">
-                <Button
-                  variant="outline"
-                  className="w-full max-w-md px-10 py-4 text-lg font-semibold rounded-full bg-gradient-to-r from-[#7B61FF]/20 to-[#38BDF8]/20 border border-white/10 text-white backdrop-blur-md hover:brightness-110 transition duration-300 shadow-md"
-                >
-                  View All Projects
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div> 
-    </section>
+    //       <motion.div variants={itemVariants} className="text-center">
+    //         <div className="relative" ref={buttonRef} onMouseMove={handleMouseMove}>
+    //           {particles.map((particle) => (
+    //             <motion.div
+    //               key={particle.id}
+    //               className="absolute w-2 h-2 bg-[#7B61FF] rounded-full"
+    //               style={{ left: particle.x, top: particle.y }}
+    //               initial={{ opacity: 1, scale: 1 }}
+    //               animate={{ opacity: 0, scale: 0.5 }}
+    //               transition={{ duration: 0.8 }}
+    //             />
+    //           ))}
+    //           <Link href="/projects">
+    //             <Button
+    //               variant="outline"
+    //               className="w-full max-w-md px-10 py-4 text-lg font-semibold rounded-full bg-gradient-to-r from-[#7B61FF]/20 to-[#38BDF8]/20 border border-white/10 text-white backdrop-blur-md hover:brightness-110 transition duration-300 shadow-md"
+    //             >
+    //               View All Projects
+    //             </Button>
+    //           </Link>
+    //         </div>
+    //       </motion.div>
+    //     </motion.div>
+    //   </div> 
+    // </section>
   );
 };
 
